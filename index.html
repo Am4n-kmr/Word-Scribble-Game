@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scribble – Word Scramble</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LANDING SCREEN -->
+  <div id="landing-screen" class="screen active">
+    <nav class="landing-nav">
+      <div class="nav-logo"><span class="logo-icon"><i class="fas fa-pen-nib"></i></span> Scribble</div>
+      <button id="landing-theme-toggle" class="nav-icon-btn" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+    </nav>
+
+    <div class="landing-body">
+      <!-- Left: Hero visual -->
+      <div class="landing-hero">
+        <h1 class="hero-heading">Unscramble.<br>Score. Level Up.</h1>
+        <div class="hero-card">
+          <div class="hero-label">SCRAMBLED</div>
+          <div class="hero-tiles" id="hero-tiles">
+            <div class="hero-tile">I</div>
+            <div class="hero-tile">R</div>
+            <div class="hero-tile">N</div>
+            <div class="hero-tile">B</div>
+            <div class="hero-tile">A</div>
+          </div>
+          <div class="hero-arrow"><i class="fas fa-arrow-down"></i></div>
+          <div class="hero-label">ANSWER</div>
+          <div class="hero-tiles answer-tiles">
+            <div class="hero-tile answer">B</div>
+            <div class="hero-tile answer">R</div>
+            <div class="hero-tile answer">A</div>
+            <div class="hero-tile answer">I</div>
+            <div class="hero-tile answer">N</div>
+          </div>
+        </div>
+        <div class="hero-text">
+          
+          <div class="hero-top-stats">
+
+  <div class="hero-stat-card">
+    <i class="fas fa-bolt"></i>
+    <div>
+      <span class="hero-stat-label">Level</span>
+      <strong id="nav-level">1</strong>
+    </div>
+  </div>
+
+  <div class="hero-stat-card">
+    <i class="fas fa-trophy"></i>
+    <div>
+      <span class="hero-stat-label">Achievements</span>
+      <strong>
+        <span id="nav-achievements">0</span>/12
+      </strong>
+    </div>
+  </div>
+
+</div>
+          <p class="hero-sub">Test your vocabulary across 8 categories and 4 difficulty levels. How far can you go?</p>
+        </div>
+        <div class="hero-footer-stats">
+          <span><i class="fas fa-bolt"></i> Level: <strong id="hero-level-stat">1</strong></span>
+          <span><i class="fas fa-trophy"></i> Achievements: <strong><span id="hero-achievements-stat">0</span>/12</strong></span>
+          <span><i class="fas fa-check-circle"></i> Words Solved: <strong id="hero-words-solved">0</strong></span>
+        </div>
+      </div>
+
+      <!-- Right: Config panel -->
+      <div class="landing-config">
+        <div class="config-card">
+          <p class="config-subtitle">Choose your settings to begin</p>
+
+          <div class="config-section">
+            <label class="config-label">CATEGORY</label>
+            <div class="category-grid">
+              <button class="category-btn" data-category="animals" aria-label="Animals"><i class="fas fa-paw"></i> Animals</button>
+              <button class="category-btn" data-category="food" aria-label="Food"><i class="fas fa-apple-alt"></i> Food</button>
+              <button class="category-btn" data-category="technology" aria-label="Technology"><i class="fas fa-laptop"></i> Technology</button>
+              <button class="category-btn" data-category="sports" aria-label="Sports"><i class="fas fa-futbol"></i> Sports</button>
+              <button class="category-btn" data-category="science" aria-label="Science"><i class="fas fa-flask"></i> Science</button>
+              <button class="category-btn" data-category="nature" aria-label="Nature"><i class="fas fa-leaf"></i> Nature</button>
+              <button class="category-btn" data-category="movies" aria-label="Movies"><i class="fas fa-film"></i> Movies</button>
+              <button class="category-btn" data-category="history" aria-label="History"><i class="fas fa-book"></i> History</button>
+            </div>
+          </div>
+
+          <div class="config-section">
+            <label class="config-label">DIFFICULTY</label>
+            <div class="difficulty-grid">
+              <button class="difficulty-btn" data-difficulty="easy">
+                <span class="diff-icon easy-icon"><i class="fas fa-shield-alt"></i></span>
+                <span class="diff-label">Easy</span>
+              </button>
+              <button class="difficulty-btn" data-difficulty="medium">
+                <span class="diff-icon medium-icon"><i class="fas fa-times"></i></span>
+                <span class="diff-label">Medium</span>
+              </button>
+              <button class="difficulty-btn" data-difficulty="hard">
+                <span class="diff-icon hard-icon"><i class="fas fa-fire"></i></span>
+                <span class="diff-label">Hard</span>
+              </button>
+              <button class="difficulty-btn" data-difficulty="expert">
+                <span class="diff-icon expert-icon"><i class="fas fa-crown"></i></span>
+                <span class="diff-label">Expert</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="start-btn" class="start-button" disabled>
+            <i class="fas fa-play"></i> Start Game
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAMEPLAY SCREEN -->
+  <div id="gameplay-screen" class="screen">
+    <!-- Top nav -->
+    <header class="game-header">
+      <div class="header-logo"><span class="logo-icon"><i class="fas fa-pen-nib"></i></span> Scribble</div>
+      <div class="header-right">
+        <button id="theme-toggle" class="header-btn" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+        <button id="sound-toggle" class="header-btn" aria-label="Toggle sound"><i class="fas fa-volume-up"></i></button>
+        <button id="pause-btn" class="header-btn" aria-label="Pause game"><i class="fas fa-pause"></i></button>
+        <button id="return-menu-btn" class="header-btn" aria-label="Return to menu"><i class="fas fa-home"></i></button>
+      </div>
+    </header>
+
+    <!-- Three-column layout -->
+    <div class="gameplay-layout">
+
+      <!-- Left sidebar: Session Stats -->
+      <aside class="sidebar sidebar-left">
+        <div class="sidebar-card">
+          <div class="sidebar-title">SESSION STATS</div>
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <span class="stat-icon score-icon"><i class="fas fa-star"></i></span>
+              <span class="stat-tile-label">Score</span>
+              <span class="stat-tile-value" id="score-display">0</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-icon streak-icon"><i class="fas fa-fire"></i></span>
+              <span class="stat-tile-label">Streak</span>
+              <span class="stat-tile-value" id="streak-display">0</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-icon combo-icon"><i class="fas fa-layer-group"></i></span>
+              <span class="stat-tile-label">Combo</span>
+              <span class="stat-tile-value" id="combo-display">1×</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-icon level-icon"><i class="fas fa-bolt"></i></span>
+              <span class="stat-tile-label">Level</span>
+              <span class="stat-tile-value" id="level-display">1</span>
+            </div>
+          </div>
+
+          <div class="timer-row">
+            <span class="timer-icon"><i class="fas fa-clock"></i></span>
+            <div class="timer-bar-wrap">
+              <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+            </div>
+            <span class="timer-value" id="timer-display">45s</span>
+          </div>
+
+          <div class="xp-row">
+            <span class="xp-icon"><i class="fas fa-crosshairs"></i></span>
+            <div class="timer-bar-wrap">
+              <div class="timer-bar"><div class="xp-fill" id="xp-fill"></div></div>
+            </div>
+            <span class="timer-value" id="xp-text">0/100</span>
+          </div>
+        </div>
+
+        <div class="sidebar-card progress-card">
+          <div class="sidebar-title">Progress</div>
+          <div class="progress-number" id="progress-number">1</div>
+          <div class="progress-sub">of 10 words</div>
+        </div>
+      </aside>
+
+      <!-- Center: Game area -->
+      <main class="game-main">
+        <div class="game-card">
+          <div class="game-top-badge" id="category-badge">Animals</div>
+
+          <div class="scrambled-tiles-container" id="scrambled-tiles-container">
+            <!-- Letter tiles rendered by JS -->
+          </div>
+
+          <div class="answer-input-row">
+            <input
+              type="text"
+              id="guess-input"
+              class="guess-input"
+              placeholder="TYPE YOUR ANSWER..."
+              autocomplete="off"
+            >
+            <button class="submit-icon-btn" id="submit-btn" aria-label="Submit">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+
+          <div class="feedback" id="feedback"></div>
+
+          <div class="controls-row">
+            <button class="control-btn" id="reveal-btn" aria-label="Reveal a letter">
+              <i class="fas fa-eye"></i> Reveal Letter
+            </button>
+            <button class="control-btn" id="hint-btn" aria-label="Get hint">
+              <i class="fas fa-lightbulb"></i> Hint
+            </button>
+            <button class="control-btn" id="skip-btn" aria-label="Skip word">
+              <i class="fas fa-step-forward"></i> Skip
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right sidebar: Info & Tips -->
+      <aside class="sidebar sidebar-right">
+        <div class="sidebar-card">
+          <div class="sidebar-title">PLAYING</div>
+          <div class="playing-category" id="playing-category">Animals</div>
+          <div class="playing-difficulty" id="playing-difficulty">Medium Difficulty</div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-title">TIPS</div>
+          <ul class="tips-list">
+            <li>Build streaks for bonus points</li>
+            <li>Answer fast for time bonuses</li>
+            <li>3+ streak unlocks combo multiplier</li>
+            <li>Use hints wisely — they cost points</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="hint-modal">
+      <div class="modal-content">
+        <button class="modal-close" aria-label="Close">&times;</button>
+        <div class="modal-header"><i class="fas fa-lightbulb"></i> Hint & Definition</div>
+        <div class="modal-body">
+          <div class="hint-section"><strong>Hint:</strong><p id="hint-text"></p></div>
+          <div class="hint-section"><strong>Definition:</strong><p id="definition-text"></p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="pause-modal">
+      <div class="modal-content narrow">
+        <button class="modal-close" aria-label="Close pause menu">&times;</button>
+        <div class="modal-header"><i class="fas fa-pause"></i> Game Paused</div>
+        <div class="modal-body pause-menu">
+          <button class="modal-btn primary" id="resume-btn"><i class="fas fa-play"></i> Resume Game</button>
+          <button class="modal-btn" id="restart-btn"><i class="fas fa-redo"></i> Restart Word</button>
+          <button class="modal-btn" id="return-from-pause-btn"><i class="fas fa-home"></i> Return to Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="return-confirm-modal">
+      <div class="modal-content narrow">
+        <div class="modal-header"><i class="fas fa-sign-out-alt"></i> Leave Current Game?</div>
+        <div class="modal-body">
+          <p>Your progress in this round will be lost. Are you sure you want to return to the main menu?</p>
+        </div>
+        <div class="modal-actions">
+          <button class="modal-btn" id="confirm-resume-btn">Resume Game</button>
+          <button class="modal-btn primary" id="confirm-return-btn">Return to Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="results-screen" class="screen">
+    <div class="results-container">
+      <div class="results-header">
+        <div class="results-title">Game Complete!</div>
+        <p class="results-subtitle">Here's how you did</p>
+      </div>
+      <div class="results-content">
+        <div class="results-score-box">
+          <div class="final-score" id="final-score">0</div>
+          <div class="final-score-label">Final Score</div>
+        </div>
+        <div class="results-grid">
+          <div class="result-item"><div class="result-label">Correct Answers</div><div class="result-value" id="correct-answers">0</div></div>
+          <div class="result-item"><div class="result-label">Best Streak</div><div class="result-value" id="best-streak">0</div></div>
+          <div class="result-item"><div class="result-label">XP Earned</div><div class="result-value" id="xp-earned">0</div></div>
+          <div class="result-item"><div class="result-label">Level Reached</div><div class="result-value" id="level-reached">1</div></div>
+        </div>
+        <div class="achievements-section">
+          <div class="achievements-title">New Achievements</div>
+          <div class="achievements-list" id="achievements-list">
+            <p class="empty-state">No new achievements this session</p>
+          </div>
+        </div>
+      </div>
+      <div class="results-actions">
+        <button class="results-btn secondary-btn" id="main-menu-btn">Main Menu</button>
+        <button class="results-btn primary-btn" id="play-again-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Notification -->
+  <div class="achievement-notification" id="achievement-notification">
+    <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
+    <div class="achievement-text">
+      <div class="achievement-name" id="achievement-name">Achievement Unlocked</div>
+      <div class="achievement-description" id="achievement-description"></div>
+    </div>
+  </div>
+
+  <!-- Achievements Modal (shown on landing page) -->
+  <div class="modal" id="achievements-modal">
+    <div class="modal-content achievements-modal-content">
+      <button class="modal-close" aria-label="Close achievements">&times;</button>
+      <div class="modal-header"><i class="fas fa-trophy"></i> Achievements</div>
+      <div class="modal-body achievements-modal-body">
+        <div class="achievements-modal-count" id="achievements-progress-count">0 / 12</div>
+        <div class="achievements-modal-grid" id="achievements-modal-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
